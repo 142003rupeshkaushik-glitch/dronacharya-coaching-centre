@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-brand: #a10f17;
+  --color-brand-red: #b5121b;
+  --color-brand-dark: #750a10;
+  --color-brand-deep: #4d060a;
+  --color-accent: #f7941d;
+  --color-accent-ink: #9a4a00;
+  --color-accent-light: #fff0dc;
+  --color-soft: #fff9f5;
+  --color-ink: #252525;
+  --color-muted: #686868;
+  --color-line: #f1e4dc;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #0f7a3f;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-hindi: var(--font-devanagari), var(--font-poppins), sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --shadow-card: 0 1px 2px rgb(117 10 16 / 0.04), 0 8px 24px -12px rgb(117 10 16 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(117 10 16 / 0.06), 0 22px 44px -18px rgb(117 10 16 / 0.35);
+
+  --animate-ticker: ticker 34s linear infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes ticker {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading text-ink;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-accent-light); color: var(--color-brand-dark); }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
 }
+
+/* ───────────── Logo watermark (MANDATORY, 12% opacity) ─────────────
+   The original logo sits on its own pseudo-element layer; only that layer is
+   translucent, so text, buttons and forms stay at full opacity. */
+.logo-watermark {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  --wm-opacity: 0.12;
+  --wm-size: min(78vw, 360px);
+  --wm-x: 50%;
+  --wm-y: 50%;
+}
+.logo-watermark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/dronacharya-logo-watermark.webp");
+  background-repeat: no-repeat;
+  background-position: var(--wm-x) var(--wm-y);
+  background-size: var(--wm-size) auto;
+  opacity: var(--wm-opacity);
+  pointer-events: none;
+  z-index: -1;
+}
+@media (min-width: 768px) {
+  .logo-watermark { --wm-size: min(55%, 460px); }
+}
+@media (min-width: 1024px) {
+  .logo-watermark { --wm-size: min(42%, 520px); }
+}
+.wm-left { --wm-x: -6%; }
+.wm-right { --wm-x: 106%; }
+.wm-top { --wm-y: 12%; }
+.wm-bottom { --wm-y: 92%; }
+@media (max-width: 767px) {
+  .wm-left, .wm-right { --wm-x: 50%; }
+}
+
+/* ───────────── Ticker ───────────── */
+.ticker-mask {
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+.ticker-track { animation: var(--animate-ticker); will-change: transform; }
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none !important; transform: none !important; }
+  .ticker-scroll { overflow-x: auto; scrollbar-width: none; }
+  .ticker-scroll::-webkit-scrollbar { display: none; }
+  .ticker-dup { display: none; }
+}
+
+/* ───────────── Utilities ───────────── */
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (min-width: 640px) { padding-inline: 1.5rem; }
+  @media (min-width: 1024px) { padding-inline: 2rem; }
+}
+@utility section-y {
+  padding-block: 4rem;
+  @media (min-width: 768px) { padding-block: 5.5rem; }
+  @media (min-width: 1024px) { padding-block: 6.5rem; }
+}
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, #b5121b 0%, #a10f17 45%, #750a10 100%);
+}
+@utility bg-dots {
+  background-image: radial-gradient(rgb(161 15 23 / 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+@utility text-gradient-brand {
+  background-image: linear-gradient(100deg, #b5121b 10%, #a10f17 50%, #d9620b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+dialog::backdrop { background: rgb(37 6 8 / 0.6); backdrop-filter: blur(3px); }
+dialog[open] { animation: dialog-in 0.22s ease-out; }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+html:has(dialog[open]) { overflow: hidden; }
+
+/* Hero entrance (CSS-only so it doesn't wait for hydration) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.7s cubic-bezier(0.21, 0.6, 0.35, 1) both; animation-delay: var(--d, 0ms); }
