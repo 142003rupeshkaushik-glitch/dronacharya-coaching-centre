@@ -33,7 +33,7 @@ No API keys, database or WhatsApp Business API credentials are required.
 | --- | --- |
 | Business info (phone, address, hours, maps, rating, claims, social links) | `lib/config.ts` |
 | Courses, categories, availability status | `lib/courses.ts` |
-| Ticker, features, methodology, FAQ, testimonials, achievers, gallery, faculty | `lib/content.ts` |
+| Ticker, features, methodology, FAQ, testimonials, gallery | `lib/content.ts` |
 | WhatsApp message format | `lib/whatsapp.ts` |
 | Form validation rules and dropdown options | `lib/validation.ts` |
 | SEO helpers and structured data | `lib/seo.ts` |
@@ -42,21 +42,18 @@ No API keys, database or WhatsApp Business API credentials are required.
 ### Adding real photos
 Put optimised images (WebP, ~1600px wide max) in `public/images/<folder>/` and reference them in `lib/content.ts`:
 - **Gallery:** set `src`, `width`, `height` on items in `galleryItems` (items without `src` show a "Photo coming soon" tile).
-- **Achievers:** add entries to `achievers` — only verified results, with the student's permission. While the list is empty,
-  labelled placeholder cards appear in development only; production shows an honest "profiles being verified" note.
-- **Faculty:** add entries to `faculty` — only details supplied by the institute.
 
 ## Project structure
 
 ```
-app/                  Routes: / about courses courses/[slug] results scholarships faculty gallery contact
+app/                  Routes: / about courses courses/[slug] scholarships gallery contact
                       privacy-policy terms, plus sitemap.ts robots.ts icon.png apple-icon.png favicon.ico
 components/
   layout/             Header (sticky + mobile drawer), AnnouncementTicker, Footer, FloatingActions
   enquiry/            EnquiryForm, EnquiryProvider (site-wide dialog), EnquiryButton
   courses/            CourseCard, CourseExplorer (category tabs)
   gallery/            Gallery with lightbox
-  sections/           Hero, TrustStrip, About, Courses, WhyChooseUs, Methodology, Achievers, Scholarship,
+  sections/           Hero, TrustStrip, About, Courses, WhyChooseUs, Methodology, Scholarship,
                       Testimonials, Gallery, FAQ, Enquiry, Contact, PageHero, CtaBand, LegalPage
   ui/                 Logo, Icons, SectionHeading, Reveal, CopyButton, JsonLd
 lib/                  config, courses, content, whatsapp, validation, seo, ui

@@ -30,11 +30,8 @@ export default function TermsPage() {
         Submitting the enquiry form prepares a WhatsApp message which you choose to send. Sending an enquiry does not confirm admission.
         Admission is subject to the institute’s process.
       </p>
-      <h2>4. Student achievements and reviews</h2>
-      <p>
-        Achievements and review excerpts are shared as reported by students. Achiever names and photographs are published only with
-        permission.
-      </p>
+      <h2>4. Reviews</h2>
+      <p>Review excerpts on this website are quoted from reviews shared by students on our Google Maps listing.</p>
       <h2>5. Intellectual property</h2>
       <p>
         The Dronacharya name, logo and website content belong to {siteConfig.name}. They may not be copied or reused without permission.

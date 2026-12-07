@@ -39,7 +39,7 @@ export function Footer() {
           <ul className="mt-5 space-y-2.5">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className={link}>{l.label === "Results & Achievers" ? "Results" : l.label === "Contact Us" ? "Contact" : l.label}</Link>
+                <Link href={l.href} className={link}>{l.label === "Contact Us" ? "Contact" : l.label}</Link>
               </li>
             ))}
           </ul>

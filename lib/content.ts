@@ -100,35 +100,6 @@ export const reviewThemes = [
   "Reported competitive exam achievements",
 ];
 
-/* ─────────────── Achievers (CMS-ready) ─────────────── */
-export interface Achiever {
-  name: string;
-  photo?: string;
-  exam: string;
-  selection: string;
-  year: number;
-  testimonial?: string;
-}
-
-/**
- * Publish ONLY verified achievers, with the student's permission.
- * Example entry:
- * { name: "Student Name", photo: "/images/students/student-name.webp", exam: "SSC CGL", selection: "Selected – Post name", year: 2025, testimonial: "…" }
- */
-export const achievers: Achiever[] = [];
-
-/** Achievements reported by reviewers (anonymous — no names or photos supplied). */
-export const reportedAchievements = [
-  {
-    exam: "SSC CGL",
-    detail: "A student reported their SSC CGL selection in a Google review of the institute.",
-  },
-  {
-    exam: "Delhi Government Job",
-    detail: "Another student shared that they secured a Delhi Government job and acknowledged the institute’s teaching support.",
-  },
-];
-
 /* ─────────────── Gallery (CMS-ready) ─────────────── */
 export const galleryCategories = [
   "Institute Exterior",
@@ -167,29 +138,6 @@ export const galleryItems: GalleryItem[] = [
   { category: "Felicitation Events", caption: "Felicitation of achievers", alt: "Felicitation event for successful students" },
   { category: "Achievements", caption: "Student selections", alt: "Student achievement and selection photographs" },
   { category: "Scholarships", caption: "Scholarship prize distribution", alt: "Scholarship prizes being awarded to students" },
-];
-
-/* ─────────────── Faculty (CMS-ready) ─────────────── */
-export interface FacultyMember {
-  name: string;
-  photo?: string;
-  subject: string;
-  qualifications?: string;
-  experience?: string;
-}
-/** Publish only details supplied and approved by the institute. */
-export const faculty: FacultyMember[] = [];
-
-/** Subject areas implied by the courses offered. */
-export const subjectAreas = [
-  "Mathematics & Quantitative Aptitude",
-  "Reasoning",
-  "English",
-  "Hindi",
-  "General Studies & General Awareness",
-  "Physics",
-  "Chemistry",
-  "Biology",
 ];
 
 /* ─────────────── FAQ ─────────────── */

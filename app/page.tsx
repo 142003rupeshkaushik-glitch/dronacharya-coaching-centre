@@ -6,7 +6,6 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { CoursesSection } from "@/components/sections/CoursesSection";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { Methodology } from "@/components/sections/Methodology";
-import { AchieversSection } from "@/components/sections/AchieversSection";
 import { ScholarshipSection } from "@/components/sections/ScholarshipSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { GallerySection } from "@/components/sections/GallerySection";
@@ -33,7 +32,6 @@ export default function HomePage() {
       <CoursesSection />
       <WhyChooseUs />
       <Methodology />
-      <AchieversSection />
       <ScholarshipSection />
       <Testimonials />
       <GallerySection />
